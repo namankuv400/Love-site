@@ -1,0 +1,408 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You're the best</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+height:100vh;
+overflow:hidden;
+font-family:'Poppins',sans-serif;
+background:#1b0f14;
+color:white;
+}
+
+/* PETALS */
+.petal{
+position:fixed;
+top:-10px;
+width:12px;
+height:18px;
+background:radial-gradient(circle at 30% 30%,#ff6b9d,#c9184a);
+border-radius:50%;
+opacity:.7;
+animation:fall linear infinite;
+}
+@keyframes fall{
+to{transform:translateY(110vh) rotate(360deg);}
+}
+
+/* PAGE SYSTEM */
+.page{
+position:absolute;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+text-align:center;
+padding:20px;
+}
+.active{display:flex}
+
+/* PAGE 1 */
+#page1 h1{
+font-family:'Dancing Script',cursive;
+font-size:42px;
+color:#ff4d6d;
+margin-bottom:40px;
+}
+.heart-btn{
+width:120px;
+height:120px;
+border-radius:50%;
+background:#2b1a1f;
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:50px;
+border:3px solid rgba(255,255,255,.2);
+cursor:pointer;
+}
+.tap{margin-top:15px;color:#ff4d6d}
+
+/* HEARTBEAT */
+@keyframes heartbeat{
+0%{transform:scale(1);}
+25%{transform:scale(1.15);}
+40%{transform:scale(1);}
+60%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+.beat{display:inline-block;animation:heartbeat 1s infinite}
+
+/* SCAN */
+.scan-wrapper{position:relative;width:260px;height:260px;margin-bottom:40px;}
+.outer-ring{
+position:absolute;inset:0;border-radius:50%;
+border:6px solid rgba(255,0,80,.35);
+box-shadow:0 0 20px rgba(255,0,80,.3);
+}
+.inner-ring{
+position:absolute;inset:20px;border-radius:50%;
+border:4px solid rgba(255,255,255,.08);
+}
+.scan-rotator{
+position:absolute;inset:20px;border-radius:50%;
+background:conic-gradient(rgba(255,100,130,.5) 0deg,
+rgba(255,100,130,.25) 60deg,transparent 60deg);
+animation:rotateScan 3s linear infinite;
+}
+@keyframes rotateScan{
+from{transform:rotate(0deg)}
+to{transform:rotate(360deg)}
+}
+.heart-center{
+position:absolute;top:50%;left:50%;
+transform:translate(-50%,-50%);
+width:90px;height:90px;border-radius:50%;
+background:#1b0f14;
+display:flex;align-items:center;justify-content:center;
+font-size:40px;
+box-shadow:0 0 20px rgba(255,0,80,.4);
+}
+.scan-text{color:#ff6b81;font-size:20px;margin-top:10px}
+
+/* REPORT */
+.report{background:black;padding:30px;border-radius:10px;width:320px;}
+.report h2{letter-spacing:2px;margin-bottom:10px;}
+.report p{display:flex;justify-content:space-between;margin:8px 0;}
+.total{color:#ff2d55;font-weight:bold;margin-top:15px;}
+.btn{
+margin-top:25px;padding:14px 28px;
+background:linear-gradient(90deg,#ff4d6d,#ff2d55);
+border:none;border-radius:30px;color:white;font-weight:bold;
+cursor:pointer;
+}
+
+/* CARDS */
+.cards{display:flex;gap:20px;flex-wrap:wrap;justify-content:center;}
+.card{width:140px;height:180px;perspective:800px;cursor:pointer;}
+.inner{
+position:relative;width:100%;height:100%;
+transform-style:preserve-3d;transition:transform .6s;
+}
+.card.flip .inner{transform:rotateY(180deg);}
+.side{
+position:absolute;width:100%;height:100%;
+backface-visibility:hidden;border-radius:10px;overflow:hidden;
+}
+.front{
+background:#ff4d6d;
+display:flex;justify-content:center;align-items:center;
+font-size:18px;
+}
+.back{transform:rotateY(180deg);background:white;}
+.back img{width:100%;height:100%;object-fit:cover;}
+
+/* PREMIUM ENVELOPE */
+.envelope-container{
+display:flex;
+flex-direction:column;
+align-items:center;
+justify-content:center;
+width:100%;
+height:100%;
+perspective:1000px;
+}
+
+.envelope{
+position:relative;
+width:280px;
+height:180px;
+border-radius:18px;
+background:linear-gradient(to bottom,#ff4d6d 0%,#ff758f 100%);
+cursor:pointer;
+overflow:hidden;
+box-shadow:0 20px 50px rgba(0,0,0,.6);
+display:flex;
+justify-content:center;
+align-items:center;
+transition:transform .4s ease;
+}
+
+.envelope:hover{
+transform:scale(1.05);
+}
+
+/* 3D Flap */
+.envelope::before{
+content:"";
+position:absolute;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:linear-gradient(to bottom,#c9184a,#ff4d6d);
+clip-path:polygon(0 0,50% 65%,100% 0);
+transform-origin:top;
+transition:transform .9s ease;
+}
+
+.envelope.open::before{
+transform:rotateX(180deg);
+}
+
+/* Center glowing badge */
+.env-heart{
+position:absolute;
+width:75px;
+height:75px;
+background:#2b1a1f;
+border-radius:50%;
+display:flex;
+align-items:center;
+justify-content:center;
+font-size:32px;
+z-index:3;
+animation:heartbeat 1s infinite;
+box-shadow:0 0 25px rgba(255,77,109,.6);
+}
+
+/* LETTER */
+.letter-inside{
+margin-top:30px;
+background:#111;
+padding:25px;
+border-radius:15px;
+max-width:350px;
+opacity:0;
+transform:translateY(-20px);
+transition:all .8s ease;
+}
+.letter-inside.show{opacity:1;transform:translateY(0);}
+
+/* FINAL */
+#page6 h1{
+font-family:'Dancing Script',cursive;
+font-size:38px;color:#ff4d6d;margin-top:20px;
+}
+#page6 p{color:#ff6b81;}
+#page6 img{width:160px;margin-bottom:20px;}
+
+footer{
+position:fixed;bottom:10px;width:100%;
+text-align:center;color:#aaa;font-size:14px;
+}
+
+#shareBtn{
+display:none;margin-top:25px;padding:14px 28px;
+background:#25D366;border:none;border-radius:30px;
+color:white;font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+<source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<audio id="openSound">
+<source src="https://assets.mixkit.co/active_storage/sfx/2571/2571-preview.mp3" type="audio/mpeg">
+</audio>
+
+<!-- PAGE 1 -->
+<div class="page active" id="page1">
+<h1>Just for you</h1>
+<div class="heart-btn" onclick="startScan()">
+<span class="beat">❤️</span>
+</div>
+<div class="tap">Tap to open</div>
+</div>
+
+<!-- PAGE 2 -->
+<div class="page" id="page2">
+<div class="scan-wrapper">
+<div class="outer-ring"></div>
+<div class="inner-ring"></div>
+<div class="scan-rotator"></div>
+<div class="heart-center">
+<span class="beat">❤️</span>
+</div>
+</div>
+<div class="scan-text" id="scanText">Scanning...</div>
+</div>
+
+<!-- PAGE 3 -->
+<div class="page" id="page3">
+<div class="report">
+<h2>OFFICIAL REPORT</h2>
+<p><span>ITEM:</span><span>YOU</span></p>
+<p><span>CUTENESS:</span><span>UNLIMITED</span></p>
+<p><span>SWEETNESS:</span><span>OVERLOAD</span></p>
+<p><span>VIBE:</span><span>PERFECT</span></p>
+<div class="total">TOTAL: 100% LOVELY</div>
+<button class="btn" onclick="nextPage(4)">Continue →</button>
+</div>
+</div>
+
+<!-- PAGE 4 -->
+<div class="page" id="page4">
+<div class="cards">
+<div class="card" onclick="flip(this)">
+<div class="inner">
+<div class="side front">Our Moment 😊</div>
+<div class="side back"><img src="photo1.jpg"></div>
+</div>
+</div>
+<div class="card" onclick="flip(this)">
+<div class="inner">
+<div class="side front">Best Memory 💖</div>
+<div class="side back"><img src="photo2.jpg"></div>
+</div>
+</div>
+<div class="card" onclick="flip(this)">
+<div class="inner">
+<div class="side front">Forever Us ✨</div>
+<div class="side back"><img src="photo3.jpg"></div>
+</div>
+</div>
+</div>
+<button class="btn" onclick="nextPage(5)">One more thing →</button>
+</div>
+
+<!-- PAGE 5 -->
+<div class="page" id="page5">
+<div class="envelope-container">
+<div class="envelope" onclick="openEnvelope()">
+<div class="env-heart">❤️</div>
+</div>
+<div class="letter-inside" id="letterInside">
+<p>
+I wanted to make something a little different for you,
+just to remind you how much you mean to me.
+You are genuinely wonderful.
+</p>
+<button class="btn" onclick="nextPage(6)">One last thing →</button>
+</div>
+</div>
+</div>
+
+<!-- PAGE 6 -->
+<div class="page" id="page6">
+<img src="kitty.gif">
+<h1>You're the best</h1>
+<p>Don't ever forget it</p>
+<button id="shareBtn" onclick="shareWhatsApp()">Share on WhatsApp</button>
+</div>
+
+<footer>Naman</footer>
+
+<script>
+
+/* PETALS */
+for(let i=0;i<25;i++){
+let p=document.createElement("div");
+p.className="petal";
+p.style.left=Math.random()*100+"vw";
+p.style.animationDuration=5+Math.random()*5+"s";
+p.style.opacity=Math.random();
+document.body.appendChild(p);
+}
+
+/* PAGE SWITCH */
+function nextPage(num){
+document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+document.getElementById("page"+num).classList.add("active");
+if(num===6){
+setTimeout(()=>document.getElementById("shareBtn").style.display="block",2000);
+}
+}
+
+/* SCAN */
+function startScan(){
+nextPage(2);
+document.getElementById("bgMusic").play();
+
+let text=document.getElementById("scanText");
+let msgs=["Scanning...","Checking smile...","Measuring cuteness...","Detecting sweetness...","Almost done..."];
+let i=0;
+
+let interval=setInterval(()=>{
+if(i < msgs.length-1){
+i++;
+text.innerText=msgs[i];
+}else{
+clearInterval(interval);
+setTimeout(()=>nextPage(3),800);
+}
+},1200);
+}
+
+/* FLIP */
+function flip(card){
+card.classList.toggle("flip");
+}
+
+/* ENVELOPE OPEN */
+function openEnvelope(){
+let env=document.querySelector(".envelope");
+let letter=document.getElementById("letterInside");
+if(env.classList.contains("open")) return;
+
+env.classList.add("open");
+document.getElementById("openSound").play();
+
+setTimeout(()=>{
+env.style.display="none";
+letter.classList.add("show");
+},700);
+}
+
+/* WHATSAPP */
+function shareWhatsApp(){
+let url="https://wa.me/?text="+encodeURIComponent("Can we go on a date ? 😊🫂");
+window.open(url,"_blank");
+}
+
+</script>
+
+</body>
+</html>
